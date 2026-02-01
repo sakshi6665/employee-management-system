@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employee ERP Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>Employee Management System</h1>
+
+<div class="card wide">
+
+    <form action="/add" method="post" class="inline-form">
+        <input type="number" name="id" placeholder="ID" required>
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="number" name="salary" placeholder="Salary" required>
+        <button class="primary">Add</button>
+    </form>
+
+    <form action="/search" method="get" class="inline-form">
+        <input type="text" name="keyword" placeholder="Search by name">
+        <button class="secondary">Search</button>
+    </form>
+
+    <p class="error" th:text="${error}"></p>
+</div>
+
+<div class="card wide">
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Salary</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr th:each="emp : ${employees}">
+            <td th:text="${emp.id}"></td>
+            <td th:text="${emp.name}"></td>
+            <td th:text="${emp.salary}"></td>
+            <td>
+                <a th:href="@{'/edit/' + ${emp.id}}" class="edit-btn">Edit</a>
+                <a th:href="@{'/delete/' + ${emp.id}}" class="delete-btn">Delete</a>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>
